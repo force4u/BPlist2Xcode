@@ -1,27 +1,27 @@
 {
   "images" : [
     {
-      "filename" : "Loctable.svg",
+      "filename" : "DocIcon.svg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "Loctable 1.svg",
+      "filename" : "DocIcon 1.svg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "Loctable 2.svg",
+      "filename" : "DocIcon 2.svg",
       "idiom" : "universal",
       "scale" : "3x"
     },
     {
-      "filename" : "Loctable 3.svg",
+      "filename" : "DocIcon 3.svg",
       "idiom" : "mac",
       "scale" : "1x"
     },
     {
-      "filename" : "Loctable 4.svg",
+      "filename" : "DocIcon 4.svg",
       "idiom" : "mac",
       "scale" : "2x"
     }
