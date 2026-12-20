@@ -95,10 +95,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // plistとして読めるか確認。テキスト形式(.strings)だけXMLに変換
         var format = PropertyListSerialization.PropertyListFormat.xml
         let plist = try PropertyListSerialization.propertyList(from: data, options: [], format: &format)
-        if format == .openStep {
+    //    if format == .openStep {
+    //        data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+    //    }
+        
+        if KeyedArchive.isArchive(plist), let resolved = KeyedArchive.resolve(plist) {
+            data = try PropertyListSerialization.data(fromPropertyList: resolved, format: .xml, options: 0)
+        } else if format == .openStep {
             data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
         }
-
+        
+        
         // Name.plist → Name 2.plist → Name 3.plist
         let name = source.deletingPathExtension().lastPathComponent
         var destination = folder.appendingPathComponent("\(name).plist")

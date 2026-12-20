@@ -1,6 +1,6 @@
 # BPlist2Xcode
 
-`.loctable` や `.strings` をダブルクリックすると、Xcodeのplistビューアで開くmacOSアプリです。
+`.loctable`、`.strings`、`.sfl4` をダブルクリックすると、Xcodeのplistビューアで開くmacOSアプリです。
 
 macOSに含まれるローカライズ文字列の確認や、自分のアプリのローカライズチェックに便利です。
 
@@ -8,6 +8,7 @@ macOSに含まれるローカライズ文字列の確認や、自分のアプリ
 
 - ファイルを一時フォルダに `.plist` としてコピーし、Xcodeで開きます（元のファイルは変更しません）
 - テキスト形式の `.strings` は、XML形式のplistに変換します（コメントは消えます）
+- `NSKeyedArchiver` で保存されたファイル（`.sfl4` など）は、参照をたどって通常の辞書・配列に展開します。ブックマークのデータは、保存されているパスの文字列に置き換えます
 - 同じ名前のファイルは `Name.plist`、`Name 2.plist`、`Name 3.plist` の順に保存します
 - Xcodeに渡したら自動で終了します。Dockにアイコンは出ません
 - 開けなかった場合は、ファイル名と原因をアラートで表示します
@@ -18,6 +19,7 @@ macOSに含まれるローカライズ文字列の確認や、自分のアプリ
 |---|---|
 | `.loctable` | `com.cocolog-nifty.quicktimer.loctable` |
 | `.strings` | `com.apple.xcode.strings-text` |
+| `.sfl4` | `com.cocolog-nifty.quicktimer.sfl4`（独自に定義） |
 
 ## 必要な環境
 
@@ -39,6 +41,9 @@ macOSに含まれるローカライズ文字列の確認や、自分のアプリ
 ## 注意
 
 - 閲覧用のアプリです。Xcodeで編集して保存しても、元のファイルには反映されません
+- キーアーカイブの展開結果は元に戻せません（非公開クラスは `_class` にクラス名を残して展開します）
+- 拡張子ではなく、ファイルの中身（`$archiver` が `NSKeyedArchiver`）を見て展開するかどうかを決めています
+- UIDの番号は、OSが返すオブジェクトの表示文字列から読み取っています。OSの更新で展開されなくなった場合は、`KeyedArchive.swift` の `uid(_:)` を確認してください
 - コピーしたファイルは `$TMPDIR/com.cocolog-nifty.quicktimer.bplist2xcode/` に保存されます
 
 ## 対応ファイルを増やすには
@@ -50,5 +55,5 @@ macOSに含まれるローカライズ文字列の確認や、自分のアプリ
 
 ## 作者について
 
-このアプリのコードとREADMEは、AnthropicのAI「Claude」が書きました。
+このアプリのコード（`AppDelegate.swift`、`KeyedArchive.swift`）とREADMEは、AnthropicのAI「Claude」が書きました。
 仕様の検討、ビルド、動作確認はリポジトリの作者が行っています。

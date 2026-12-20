@@ -13,6 +13,10 @@
 			<string>Localization Table</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>Document Extensions</key>
+			<array>
+				<string>loctable</string>
+			</array>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
@@ -29,11 +33,55 @@
 			<string>Strings File</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>Document Extensions</key>
+			<array>
+				<string>strings</string>
+			</array>
 			<key>LSHandlerRank</key>
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.apple.xcode.strings-text</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>Loctable.icns</string>
+			<key>CFBundleTypeIconSystemGenerated</key>
+			<true/>
+			<key>CFBundleTypeName</key>
+			<string>xcuserstate</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>Document Extensions</key>
+			<array>
+				<string>xcuserstate</string>
+			</array>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.cocolog-nifty.quicktimer.xcuserstate</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>sfl4.icns</string>
+			<key>CFBundleTypeIconSystemGenerated</key>
+			<true/>
+			<key>CFBundleTypeName</key>
+			<string>Shared Filelist</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>Document Extensions</key>
+			<array>
+				<string>sfl4</string>
+			</array>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.cocolog-nifty.quicktimer.sfl4</string>
 			</array>
 		</dict>
 	</array>
@@ -64,6 +112,34 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>loctable</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>com.apple.property-list</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Shared Filelist</string>
+			<key>UTTypeIconFile</key>
+			<string>sfl4.icns</string>
+			<key>UTTypeIcons</key>
+			<dict>
+				<key>UTTypeIconBackgroundName</key>
+				<string>sfl4</string>
+				<key>UTTypeIconBadgeName</key>
+				<string></string>
+				<key>UTTypeIconText</key>
+				<string>sfl4</string>
+			</dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.cocolog-nifty.quicktimer.sfl4</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>sfl4</string>
 				</array>
 			</dict>
 		</dict>
